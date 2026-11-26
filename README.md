@@ -63,3 +63,10 @@ The result is a left-to-right mapping only.  There is no reverse map,
 and an unmatched left vertex is indistinguishable from a left vertex
 that was never added.  If you need to know which left vertices were
 left out, compare `graph.left_vertices()` against `matching.keys()`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
